@@ -1,0 +1,111 @@
+---
+import Layout from "../layouts/home.astro";
+
+const team = [
+    {
+        name: "Sarah Jenkins",
+        role: "Senior Partner",
+        bio: "Sarah has over 20 years of experience in corporate law and has successfully handled high-profile cases.",
+        image: "https://randomuser.me/api/portraits/women/44.jpg",
+    },
+    {
+        name: "Michael Ross",
+        role: "Associate Attorney",
+        bio: "Michael specializes in family law and is dedicated to helping clients navigate complex personal matters.",
+        image: "https://randomuser.me/api/portraits/men/32.jpg",
+    },
+    {
+        name: "Jessica Pearson",
+        role: "Managing Partner",
+        bio: "Jessica leads the firm with a focus on excellence and strategic litigation.",
+        image: "https://randomuser.me/api/portraits/women/68.jpg",
+    },
+];
+---
+
+<Layout title="About Us - LawFirm">
+    <div class="bg-white">
+        <!-- Header -->
+        <div class="relative bg-gray-900 py-24 px-4 sm:px-6 lg:px-8">
+            <div class="absolute inset-0">
+                <div
+                    class="absolute inset-0 bg-gradient-to-r from-gray-900 to-gray-800 mix-blend-multiply"
+                >
+                </div>
+            </div>
+            <div class="relative max-w-7xl mx-auto text-center">
+                <h1
+                    class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl"
+                >
+                    About Our Firm
+                </h1>
+                <p class="mt-6 max-w-3xl mx-auto text-xl text-gray-300">
+                    Founded on the principles of integrity, excellence, and
+                    justice. We are here to serve you.
+                </p>
+            </div>
+        </div>
+
+        <!-- Mission Section -->
+        <div class="py-16 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <h2
+                        class="text-base font-semibold text-yellow-600 tracking-wide uppercase"
+                    >
+                        Our Mission
+                    </h2>
+                    <p
+                        class="mt-1 text-3xl font-extrabold text-gray-900 sm:text-4xl sm:tracking-tight"
+                    >
+                        Dedicated to Your Success
+                    </p>
+                    <p class="max-w-xl mt-5 mx-auto text-xl text-gray-500">
+                        We believe that everyone deserves top-tier legal
+                        representation. Our team works tirelessly to ensure the
+                        best possible outcome for every client.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team Section -->
+        <div class="bg-gray-50 py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-extrabold text-gray-900">
+                        Meet Our Team
+                    </h2>
+                </div>
+                <div class="grid gap-12 lg:grid-cols-3 lg:gap-8">
+                    {
+                        team.map((member) => (
+                            <div class="space-y-4">
+                                <div class="aspect-w-3 aspect-h-2">
+                                    <img
+                                        class="object-cover shadow-lg rounded-lg"
+                                        src={member.image}
+                                        alt={member.name}
+                                    />
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="text-lg leading-6 font-medium space-y-1">
+                                        <h3>{member.name}</h3>
+                                        <p class="text-yellow-600">
+                                            {member.role}
+                                        </p>
+                                    </div>
+                                    <div class="text-lg">
+                                        <p class="text-gray-500">
+                                            {member.bio}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        ))
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</Layout>

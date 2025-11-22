@@ -1,0 +1,64 @@
+---
+const reviews = [
+    {
+        name: "John Doe",
+        role: "Business Owner",
+        content:
+            "The team at LawFirm was incredible. They handled my case with professionalism and care.",
+        image: "https://randomuser.me/api/portraits/men/1.jpg",
+    },
+    {
+        name: "Jane Smith",
+        role: "Client",
+        content:
+            "I couldn't have asked for better representation. Highly recommended!",
+        image: "https://randomuser.me/api/portraits/women/2.jpg",
+    },
+    {
+        name: "Robert Johnson",
+        role: "CEO",
+        content:
+            "Their expertise in corporate law saved our company millions. Truly exceptional service.",
+        image: "https://randomuser.me/api/portraits/men/3.jpg",
+    },
+];
+---
+
+<section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">
+                Client Testimonials
+            </h2>
+            <p class="mt-4 text-xl text-gray-500">
+                Don't just take our word for it.
+            </p>
+        </div>
+        <div class="grid gap-8 grid-cols-1 md:grid-cols-3">
+            {
+                reviews.map((review) => (
+                    <div class="bg-gray-50 rounded-lg p-8 shadow-sm border border-gray-100">
+                        <p class="text-gray-600 mb-6 italic">
+                            "{review.content}"
+                        </p>
+                        <div class="flex items-center">
+                            <img
+                                class="h-10 w-10 rounded-full object-cover"
+                                src={review.image}
+                                alt={review.name}
+                            />
+                            <div class="ml-3">
+                                <p class="text-sm font-medium text-gray-900">
+                                    {review.name}
+                                </p>
+                                <p class="text-sm text-gray-500">
+                                    {review.role}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                ))
+            }
+        </div>
+    </div>
+</section>
