@@ -10,16 +10,37 @@ const { title = "Law Firm" } = Astro.props;
 <html lang="en" class="scroll-smooth">
     <head>
         <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <meta name="generator" content={Astro.generator} />
         <title>{title}</title>
+        <meta
+            name="description"
+            content="Avv. Luciana Carpentieri - Mediatore professionista civile e commerciale, gestore della crisi da sovraindebitamento. Consulenza legale professionale a Roma."
+        />
+
+        <!-- DNS Prefetch and Preconnect for Performance -->
+        <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+        <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+        <link rel="dns-prefetch" href="https://calendar.google.com" />
+        <link rel="dns-prefetch" href="https://www.google.com" />
+
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+        <!-- Optimized Font Loading with display=swap -->
         <link
+            rel="preload"
             href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
-            rel="stylesheet"
+            as="style"
+            onload="this.onload=null;this.rel='stylesheet'"
         />
+        <noscript>
+            <link
+                href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+                rel="stylesheet"
+            />
+        </noscript>
     </head>
     <body class="bg-white flex flex-col min-h-screen">
         <Navbar />

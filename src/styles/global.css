@@ -1,6 +1,17 @@
 @import "tailwindcss";
 
 @layer base {
+
+    /* Fallback font with adjusted metrics to match Outfit */
+    @font-face {
+        font-family: 'Outfit Fallback';
+        src: local('Arial');
+        size-adjust: 105%;
+        ascent-override: 95%;
+        descent-override: 25%;
+        line-gap-override: 0%;
+    }
+
     html {
         scroll-behavior: smooth;
     }
@@ -11,7 +22,7 @@
 }
 
 @theme {
-    --font-sans: 'Outfit', sans-serif;
+    --font-sans: 'Outfit', 'Outfit Fallback', sans-serif;
 
     --color-primary: #022039;
     --color-primary-50: #f2f7fb;
