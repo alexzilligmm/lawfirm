@@ -32,15 +32,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Email configuration
     $to = "studiolegalecarpentieriroma@gmail.com";
     $subject = "New Contact Request from LawFirm Website";
-    
+
     $email_content = "Name: $name\n";
     $email_content .= "Email: $email\n";
     $email_content .= "New Client: " . ($newClient === 'yes' ? 'Yes' : 'No') . "\n";
     $email_content .= "Phone: " . ($phone ?: 'Not provided') . "\n\n";
     $email_content .= "Message:\n$message\n";
 
-    $headers = "From: $name <$email>\r\n";
-    $headers .= "Reply-To: $email\r\n";
+    // Use domain email for From (more reliable on shared hosting)
+    // Customer email is in Reply-To so you can respond directly
+    $headers = "From: Studio Legale Carpentieri <noreply@yourdomain.com>\r\n";
+    $headers .= "Reply-To: $name <$email>\r\n";
     $headers .= "X-Mailer: PHP/" . phpversion();
 
     // Send email
