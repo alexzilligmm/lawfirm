@@ -1,46 +1,106 @@
 ---
+import Button from "./ui/Button.astro";
+import { Image } from "astro:assets";
 
+interface Props {
+    class?: string;
+}
+
+const { class: className } = Astro.props;
 ---
 
-<section class="relative bg-gray-900 overflow-hidden">
+<section
+    class:list={["relative overflow-hidden", className || "bg-primary-900"]}
+>
+    <!-- Background Gradient -->
+    <!-- Background Cuts -->
+    <!-- Background Cuts -->
     <div class="absolute inset-0">
+        <!-- Base background -->
+        <div class="absolute inset-0 bg-primary-900"></div>
+
+        <!-- First Cut: Large diagonal from right -->
         <div
-            class="absolute inset-0 bg-gradient-to-r from-gray-900 to-gray-800 mix-blend-multiply"
+            class="absolute inset-y-0 right-0 w-2/3 bg-primary-950 transform -skew-x-12 origin-top-right opacity-90"
         >
         </div>
-        <!-- Decorative background pattern -->
+
+        <!-- Second Cut: Smaller, distinct diagonal overlay -->
         <div
-            class="absolute inset-y-0 right-0 w-1/2 bg-gradient-to-l from-gray-800 to-transparent opacity-20 transform skew-x-12"
+            class="absolute inset-y-0 right-0 w-1/3 bg-primary-800 transform -skew-x-12 origin-bottom-right opacity-80"
         >
         </div>
     </div>
-    <div class="relative max-w-7xl mx-auto py-24 px-4 sm:py-32 sm:px-6 lg:px-8">
-        <h1
-            class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl"
-        >
-            <span class="block">Justice for You.</span>
-            <span class="block text-yellow-500">Experience You Can Trust.</span>
-        </h1>
-        <p class="mt-6 max-w-3xl text-xl text-gray-300">
-            We are dedicated to providing top-tier legal representation. With
-            decades of experience, we fight for your rights and deliver results.
-        </p>
-        <div class="mt-10 max-w-sm sm:flex sm:max-w-none">
-            <div
-                class="space-y-4 sm:space-y-0 sm:mx-auto sm:inline-grid sm:grid-cols-2 sm:gap-5"
-            >
-                <a
-                    href="/contact"
-                    class="flex items-center justify-center px-4 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-gray-900 bg-yellow-500 hover:bg-yellow-400 sm:px-8"
+
+    <!-- Mobile Background Image (visible only on mobile) -->
+    <div class="absolute inset-0 lg:hidden">
+        <Image
+            src="/avvocato.jpg"
+            width={600}
+            height={400}
+            alt="Law office background"
+            loading="eager"
+            class="w-full h-full object-cover opacity-40"
+        />
+        <div class="absolute inset-0 bg-midnight/70 mix-blend-multiply"></div>
+    </div>
+
+    <!-- Content Container -->
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-24">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <!-- Text Column -->
+            <div class="relative z-10">
+                <h1
+                    class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl"
                 >
-                    Get Started
-                </a>
-                <a
-                    href="#services"
-                    class="flex items-center justify-center px-4 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-gray-800 bg-opacity-60 hover:bg-opacity-70 sm:px-8"
+                    <span class="block text-accent-500"
+                        >Avv. Luciana Carpentieri</span
+                    >
+                    <span class="block text-3xl"
+                        >Mediatore professionista civile e commerciale, gestore
+                        della crisi da sovraindebitamento</span
+                    >
+                </h1>
+                <p class="mt-6 text-xl text-primary-100 max-w-3xl"></p>
+                <div class="mt-10 flex flex-col sm:flex-row gap-4">
+                    <Button
+                        href="/contact"
+                        variant="accent"
+                        size="lg"
+                        class="w-full sm:w-auto"
+                    >
+                        Contatti
+                    </Button>
+                    <Button
+                        href="#bookings"
+                        variant="glass"
+                        size="lg"
+                        class="w-full sm:w-auto"
+                    >
+                        Prenota Consulenza
+                    </Button>
+                </div>
+            </div>
+
+            <!-- Image Column (visible only on desktop) -->
+            <div class="relative z-10 hidden lg:block">
+                <div
+                    class="relative rounded-2xl overflow-hidden shadow-2xl border border-primary-700/50"
                 >
-                    Our Services
-                </a>
+                    <!-- Gradient Overlay on Image to blend it -->
+                    <div
+                        class="absolute inset-0 bg-gradient-to-tr from-primary-900/40 to-transparent mix-blend-overlay z-10"
+                    >
+                    </div>
+                    <Image
+                        src="/avvocato.jpg"
+                        width={600}
+                        height={400}
+                        loading="eager"
+                        alt="Law office scales of justice"
+                        class="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700"
+                    />
+                </div>
             </div>
         </div>
     </div>

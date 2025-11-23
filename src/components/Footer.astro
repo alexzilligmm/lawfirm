@@ -1,56 +1,78 @@
 ---
+import { SITE_CONFIG } from "../config";
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="bg-gray-900 text-white">
+<footer class="bg-primary-900 text-white">
     <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div>
                 <h3 class="text-xl font-bold mb-4">
-                    LawFirm<span class="text-yellow-500">.</span>
+                    Avv<span class="text-accent-500">.</span> Luciana Carpentieri
                 </h3>
-                <p class="text-gray-400 text-sm">
-                    Providing expert legal representation with integrity and
-                    dedication. Your success is our priority.
+                <p class="text-primary-200 text-sm">
+                    Assistenza legale in ambito civile e commerciale da più di
+                    15 anni a Roma.
                 </p>
             </div>
             <div>
-                <h3 class="text-lg font-semibold mb-4">Contact Us</h3>
-                <ul class="space-y-2 text-gray-400 text-sm">
-                    <li>123 Legal Avenue, Suite 100</li>
-                    <li>New York, NY 10001</li>
-                    <li>Phone: (212) 555-0123</li>
-                    <li>Email: info@lawfirm.com</li>
+                <h3 class="text-lg font-semibold mb-4">Contattaci</h3>
+                <ul class="space-y-2 text-primary-200 text-sm">
+                    <li>{SITE_CONFIG.address}</li>
+                    <li>
+                        Telefono: <a
+                            href={`tel:${SITE_CONFIG.phone}`}
+                            class="hover:text-white transition-colors underline"
+                            >{SITE_CONFIG.phone}</a
+                        >
+                    </li>
+                    <li>
+                        Email: <a
+                            href={`mailto:${SITE_CONFIG.email}`}
+                            class="hover:text-white transition-colors underline"
+                            >{SITE_CONFIG.email}</a
+                        >
+                    </li>
                 </ul>
             </div>
             <div>
-                <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                <h3 class="text-lg font-semibold mb-4">Links</h3>
                 <ul class="space-y-2 text-sm">
                     <li>
                         <a
                             href="/"
-                            class="text-gray-400 hover:text-white transition-colors"
-                            >Home</a>
+                            class="text-primary-200 hover:text-white transition-colors"
+                            >Home</a
+                        >
                     </li>
                     <li>
                         <a
                             href="/about"
-                            class="text-gray-400 hover:text-white transition-colors"
-                            >About Us</a>
+                            class="text-primary-200 hover:text-white transition-colors"
+                            >Chi Siamo</a
+                        >
                     </li>
                     <li>
                         <a
                             href="/contact"
-                            class="text-gray-400 hover:text-white transition-colors"
-                            >Contact</a>
+                            class="text-primary-200 hover:text-white transition-colors"
+                            >Contatti</a
+                        >
                     </li>
                 </ul>
             </div>
         </div>
         <div
-            class="mt-8 border-t border-gray-800 pt-8 text-center text-sm text-gray-400"
+            class="mt-8 border-t border-primary-800 pt-8 text-center text-sm text-primary-200"
         >
-            <p>&copy; {currentYear} LawFirm. All rights reserved.</p>
+            <p>
+                &copy; {currentYear} Studio legale Carpentieri. Tutti i diritti riservati.
+                Il presente sito web è stato realizzato da <a
+                    href="https://alessandrozirilli.com"
+                    class="text-primary-200 underline hover:text-white transition-colors"
+                    >Alessandro Zirilli</a
+                >.
+            </p>
         </div>
     </div>
 </footer>

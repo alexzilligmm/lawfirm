@@ -1,60 +1,47 @@
 ---
 const services = [
     {
-        title: "Family Law",
+        title: "Diritto familiare",
         description:
-            "Compassionate support for divorce, custody, and family matters.",
+            "15 anni di esperienza in ambito familiare, con più di 50 casi svolti.",
         icon: "👨‍👩‍👧‍👦",
     },
     {
-        title: "Corporate Law",
-        description:
-            "Expert guidance for business formation, contracts, and litigation.",
-        icon: "🏢",
+        title: "Curatore fallimentere",
+        description: "Gestore della crisi da sovraindebitamento",
+        icon: "💰",
     },
     {
-        title: "Criminal Defense",
-        description:
-            "Aggressive representation to protect your rights and freedom.",
+        title: "Mediatore civile e commerciale",
+        description: "Mediatoria in ambito civile e commerciale",
         icon: "⚖️",
     },
-    {
-        title: "Real Estate",
-        description:
-            "Seamless transactions and resolution of property disputes.",
-        icon: "🏠",
-    },
-    {
-        title: "Personal Injury",
-        description:
-            "Fighting for the compensation you deserve after an accident.",
-        icon: "🤕",
-    },
-    {
-        title: "Estate Planning",
-        description:
-            "Secure your legacy with wills, trusts, and probate assistance.",
-        icon: "📜",
-    },
 ];
+
+interface Props {
+    class?: string;
+}
+
+const { class: className } = Astro.props;
 ---
 
-<section id="services" class="py-16 bg-gray-50">
+<section id="services" class:list={["py-16", className || "bg-primary-50"]}>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center">
             <h2
-                class="text-base text-yellow-600 font-semibold tracking-wide uppercase"
+                class="text-base text-accent-600 font-semibold tracking-wide uppercase"
             >
-                Practice Areas
+                Settori di Attività
             </h2>
             <p
-                class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl"
+                class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-primary-900 sm:text-4xl"
             >
-                Legal Solutions for Every Need
+                Tutela Legale ad Ampio Spettro
             </p>
-            <p class="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">
-                We offer a comprehensive range of legal services tailored to
-                your specific situation.
+            <p class="mt-4 max-w-2xl text-xl text-primary-500 mx-auto">
+                20 anni di esperienza in ambito negoziale e nella gestione delle
+                situazioni di difficoltà economica, un punto di riferimento per
+                privati, imprese e professionisti
             </p>
         </div>
 
@@ -64,10 +51,12 @@ const services = [
                     <div class="flex flex-col bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
                         <div class="p-6">
                             <div class="text-4xl mb-4">{service.icon}</div>
-                            <h3 class="text-xl font-semibold text-gray-900 mb-2">
+                            <h3 class="text-xl font-semibold text-primary-900 mb-2">
                                 {service.title}
                             </h3>
-                            <p class="text-gray-600">{service.description}</p>
+                            <p class="text-primary-600">
+                                {service.description}
+                            </p>
                         </div>
                     </div>
                 ))

@@ -1,8 +1,12 @@
 ---
+import { Image } from "astro:assets";
+import Button from "./ui/Button.astro";
+import NavLink from "./ui/NavLink.astro";
+
 const links = [
     { name: "Home", href: "/" },
-    { name: "About", href: "/about" },
-    { name: "Contact", href: "/contact" },
+    { name: "Chi Siamo", href: "/about" },
+    { name: "Contatti", href: "/contact" },
 ];
 ---
 
@@ -10,37 +14,42 @@ const links = [
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
             <div class="flex">
-                <div class="flex-shrink-0 flex items-center">
-                    <a href="/" class="text-2xl font-bold text-gray-900"
-                        >LawFirm<span class="text-yellow-600">.</span></a
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <Image
+                        src="/Logo.svg"
+                        alt="LawFirm Logo"
+                        width={52}
+                        height={52}
+                        class="h-13 w-13"
+                        loading="eager"
+                    />
+                    <a href="/" class="text-2xl font-bold text-primary-900"
+                        >Avv<span class="text-accent-500">.</span> Carpentieri</a
                     >
                 </div>
                 <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
                     {
                         links.map((link) => (
-                            <a
+                            <NavLink
                                 href={link.href}
-                                class="inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium text-gray-500 hover:text-gray-900 hover:border-gray-300 transition duration-150 ease-in-out"
+                                active={Astro.url.pathname === link.href}
                             >
                                 {link.name}
-                            </a>
+                            </NavLink>
                         ))
                     }
                 </div>
             </div>
             <div class="hidden sm:ml-6 sm:flex sm:items-center">
-                <a
-                    href="/contact"
-                    class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-gray-900 hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition-colors"
-                >
-                    Book Consultation
-                </a>
+                <Button href="/#bookings" variant="primary">
+                    Prenota Consulenza
+                </Button>
             </div>
             <div class="-mr-2 flex items-center sm:hidden">
                 <!-- Mobile menu button placeholder - would need JS for interactivity -->
                 <button
                     type="button"
-                    class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500"
+                    class="inline-flex items-center justify-center p-2 rounded-md text-primary-400 hover:text-primary-500 hover:bg-primary-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary-500"
                     aria-controls="mobile-menu"
                     aria-expanded="false"
                 >
@@ -69,12 +78,13 @@ const links = [
         <div class="pt-2 pb-3 space-y-1">
             {
                 links.map((link) => (
-                    <a
+                    <NavLink
                         href={link.href}
-                        class="bg-indigo-50 border-indigo-500 text-indigo-700 block pl-3 pr-4 py-2 border-l-4 text-base font-medium"
+                        active={Astro.url.pathname === link.href}
+                        mobile={true}
                     >
                         {link.name}
-                    </a>
+                    </NavLink>
                 ))
             }
         </div>

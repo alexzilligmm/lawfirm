@@ -1,13 +1,5 @@
 @import "tailwindcss";
 
-@theme {
-    --font-sans: 'Outfit', sans-serif;
-    --color-primary: #1a202c;
-    /* Example dark color */
-    --color-accent: #d4af37;
-    /* Gold accent */
-}
-
 @layer base {
     html {
         scroll-behavior: smooth;
@@ -16,4 +8,38 @@
     body {
         @apply font-sans text-gray-800 antialiased;
     }
+}
+
+@theme {
+    --font-sans: 'Outfit', sans-serif;
+
+    --color-primary: #022039;
+    --color-primary-50: #f2f7fb;
+    --color-primary-100: #e1eff6;
+    --color-primary-200: #c5e0ef;
+    --color-primary-300: #9bc6e4;
+    --color-primary-400: #6ba5d5;
+    --color-primary-500: #4686c2;
+    --color-primary-600: #336ba6;
+    --color-primary-700: #2a5688;
+    --color-primary-800: #26486f;
+    --color-primary-900: #022039;
+    --color-primary-950: #16283f;
+
+    --color-accent: #DDA01E;
+    --color-accent-50: #fdf9ef;
+    --color-accent-100: #faefd6;
+    --color-accent-200: #f4dcab;
+    --color-accent-300: #ecc376;
+    --color-accent-400: #e2a644;
+    --color-accent-500: #dda01e;
+    --color-accent-600: #bf7f16;
+    --color-accent-700: #965d13;
+    --color-accent-800: #7b4a16;
+    --color-accent-900: #663d16;
+    --color-accent-950: #3a200a;
+
+    --color-page: #ffffff;
+    --color-surface: #f9fafb;
+    --color-midnight: #364C68;
 }

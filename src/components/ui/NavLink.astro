@@ -1,0 +1,40 @@
+---
+interface Props {
+    href: string;
+    active?: boolean;
+    mobile?: boolean;
+    class?: string;
+    [key: string]: any;
+}
+
+const {
+    href,
+    active = false,
+    mobile = false,
+    class: className,
+    ...rest
+} = Astro.props;
+
+const desktopStyles = {
+    base: "inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition duration-150 ease-in-out",
+    active: "border-accent-500 text-primary-900",
+    inactive:
+        "border-transparent text-primary-500 hover:text-primary-900 hover:border-primary-300",
+};
+
+const mobileStyles = {
+    base: "block pl-3 pr-4 py-2 border-l-4 text-base font-medium transition duration-150 ease-in-out",
+    active: "bg-primary-50 border-accent-500 text-accent-700",
+    inactive:
+        "border-transparent text-primary-600 hover:bg-primary-50 hover:border-primary-300 hover:text-primary-800",
+};
+
+const styles = mobile ? mobileStyles : desktopStyles;
+const stateStyles = active ? styles.active : styles.inactive;
+
+const classes = [styles.base, stateStyles, className].filter(Boolean).join(" ");
+---
+
+<a href={href} class={classes} {...rest}>
+    <slot />
+</a>
