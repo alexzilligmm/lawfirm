@@ -10,7 +10,7 @@ interface Props {
 }
 
 const {
-    title = "Contact Information",
+    title = "Informazioni di Contatto",
     address = SITE_CONFIG.address,
     phone = SITE_CONFIG.phone,
     email = SITE_CONFIG.email,
@@ -31,7 +31,7 @@ const {
         <dl class="space-y-6">
             <!-- Booking Link -->
             <div>
-                <dt class="sr-only">Book Appointment</dt>
+                <dt class="sr-only">Prenota appuntamento</dt>
                 <dd>
                     <button
                         id="contact-info-booking-btn"
@@ -57,7 +57,7 @@ const {
 
             <!-- Address -->
             <div>
-                <dt class="sr-only">Address</dt>
+                <dt class="sr-only">Indirizzo</dt>
                 <dd class="flex items-start">
                     <svg
                         class="flex-shrink-0 h-6 w-6 text-accent-500"
@@ -83,7 +83,7 @@ const {
 
             <!-- Phone -->
             <div>
-                <dt class="sr-only">Phone</dt>
+                <dt class="sr-only">Telefono</dt>
                 <dd>
                     <a
                         href={`tel:${phone}`}

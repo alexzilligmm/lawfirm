@@ -12,25 +12,13 @@ const { class: className } = Astro.props;
 <section
     class:list={["relative overflow-hidden", className || "bg-primary-900"]}
 >
-    <!-- Background Gradient -->
-    <!-- Background Cuts -->
-    <!-- Background Cuts -->
-    <div class="absolute inset-0">
-        <!-- Base background -->
-        <div class="absolute inset-0 bg-primary-900"></div>
-
-        <!-- First Cut: Large diagonal from right -->
-        <div
-            class="absolute inset-y-0 right-0 w-2/3 bg-primary-950 transform -skew-x-12 origin-top-right opacity-90"
-        >
-        </div>
-
-        <!-- Second Cut: Smaller, distinct diagonal overlay -->
-        <div
-            class="absolute inset-y-0 right-0 w-1/3 bg-primary-800 transform -skew-x-12 origin-bottom-right opacity-80"
-        >
-        </div>
-    </div>
+    <!-- Background -->
+    <div class="absolute inset-0 bg-gradient-to-br from-primary-950 via-primary-900 to-primary-800"></div>
+    <!-- Subtle scales of justice pattern overlay -->
+    <div class="absolute inset-0 opacity-[0.04]" style="background-image: url(&quot;data:image/svg+xml,%3Csvg width='320' height='320' viewBox='0 0 320 320' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.2'%3E%3Cline x1='160' y1='125' x2='160' y2='195'/%3E%3Cline x1='145' y1='195' x2='175' y2='195'/%3E%3Cline x1='130' y1='135' x2='190' y2='135'/%3E%3Cline x1='135' y1='135' x2='130' y2='155'/%3E%3Cline x1='135' y1='135' x2='140' y2='155'/%3E%3Cpath d='M125 155 Q135 165 145 155'/%3E%3Cline x1='185' y1='135' x2='180' y2='155'/%3E%3Cline x1='185' y1='135' x2='190' y2='155'/%3E%3Cpath d='M175 155 Q185 165 195 155'/%3E%3Ccircle cx='160' cy='125' r='3'/%3E%3C/g%3E%3C/svg%3E&quot;);"></div>
+    <!-- Radial accents -->
+    <div class="absolute -top-20 -left-20 w-[500px] h-[500px] rounded-full bg-accent-500/10 blur-[100px]"></div>
+    <div class="absolute -bottom-32 -right-16 w-[400px] h-[400px] rounded-full bg-primary-400/15 blur-[80px]"></div>
 
     <!-- Mobile Background Image (visible only on mobile) -->
     <div class="absolute inset-0 lg:hidden">
@@ -38,7 +26,7 @@ const { class: className } = Astro.props;
             src="/avvocato.jpg"
             width={600}
             height={400}
-            alt="Law office background"
+            alt="Studio Legale Carpentieri"
             loading="lazy"
             class="w-full h-full object-cover opacity-40"
         />
@@ -46,8 +34,8 @@ const { class: className } = Astro.props;
     </div>
 
     <!-- Content Container -->
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-24">
-        <div class="grid lg:grid-cols-2 gap-12 items-center">
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
+        <div class="grid lg:grid-cols-2 gap-8 items-center">
             <!-- Text Column -->
             <div class="relative z-10">
                 <h1
@@ -56,26 +44,28 @@ const { class: className } = Astro.props;
                     <span class="block text-accent-500"
                         >Avv. Luciana Carpentieri</span
                     >
-                    <span class="block text-3xl"
-                        >Mediatore professionista civile e commerciale, gestore
-                        della crisi da sovraindebitamento</span
+                    <span class="block text-lg sm:text-xl lg:text-2xl font-medium text-primary-200 mt-2"
+                        >Patrocinante in Cassazione, Gestore della crisi da sovraindebitamento e Mediatore professionista civile e commerciale</span
                     >
                 </h1>
-                <p class="mt-6 text-xl text-primary-100 max-w-3xl"></p>
-                <div class="mt-10 flex flex-col sm:flex-row gap-4">
+                <div class="mt-5 border-l-4 border-accent-500 pl-4">
+                    <p class="text-sm font-semibold tracking-widest uppercase text-accent-400">Settore Attivit&agrave;</p>
+                    <p class="mt-1 text-xl text-primary-100 max-w-3xl">Assistenza legale per privati, professionisti e imprese</p>
+                </div>
+                <div class="mt-6 flex flex-col sm:flex-row gap-4">
                     <Button
                         href="/contact"
                         variant="accent"
                         size="lg"
-                        class="w-full sm:w-auto"
+                        class="w-full sm:w-auto !bg-accent-400 !text-primary-950 !font-semibold hover:!bg-accent-300"
                     >
                         Contatti
                     </Button>
                     <Button
                         href="#bookings"
-                        variant="glass"
+                        variant="outline"
                         size="lg"
-                        class="w-full sm:w-auto"
+                        class="w-full sm:w-auto !border-white/40 !text-white !bg-white/10 hover:!bg-white/20 !font-semibold"
                     >
                         Prenota Consulenza
                     </Button>
@@ -98,7 +88,7 @@ const { class: className } = Astro.props;
                         height={400}
                         loading="eager"
                         fetchpriority="high"
-                        alt="Law office scales of justice"
+                        alt="Avv. Luciana Carpentieri"
                         class="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700"
                     />
                 </div>

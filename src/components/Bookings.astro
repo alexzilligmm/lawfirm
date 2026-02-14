@@ -8,22 +8,21 @@ interface Props {
 const { class: className } = Astro.props;
 ---
 
-<section id="bookings" class:list={["py-16", className || "bg-white"]}>
+<section id="bookings" class:list={["py-10", className || "bg-white"]}>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-12">
+        <div class="text-center mb-6">
             <h2
                 class="text-base text-accent-600 font-semibold tracking-wide uppercase"
             >
-                Prenota Consulenza
+                Prenota Assistenza Legale
             </h2>
             <p
                 class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-primary-900 sm:text-4xl"
             >
-                A Distanza o in Studio
+                A distanza o in studio
             </p>
             <p class="mt-4 text-xl text-primary-500">
-                Per vecchi e nuovi clienti, per valutare la vostra situazione in
-                studio, online o al telefono.
+                Programmiamo insieme la soluzione del problema in studio, online o al telefono.
             </p>
         </div>
         <!-- Desktop View -->
@@ -33,7 +32,7 @@ const { class: className } = Astro.props;
             <div class="h-[870px]">
                 <LazyIframe
                     src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ11wxNSYkki-OPJwVgyDs-bDDwFoQ6Uj7KNDOALp4m71QV8oa1qrVBWLsTPBCCPKgwfMNwkn3uk?gv=true"
-                    title="Google Calendar Appointment Scheduling"
+                    title="Prenotazione appuntamento"
                     class="w-full h-full"
                 />
             </div>
@@ -98,7 +97,7 @@ const { class: className } = Astro.props;
                                     type="button"
                                     class="text-gray-400 hover:text-gray-500 focus:outline-none"
                                 >
-                                    <span class="sr-only">Close</span>
+                                    <span class="sr-only">Chiudi</span>
                                     <svg
                                         class="h-6 w-6"
                                         fill="none"

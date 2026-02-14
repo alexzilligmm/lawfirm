@@ -24,33 +24,33 @@
 @theme {
     --font-sans: 'Outfit', 'Outfit Fallback', sans-serif;
 
-    --color-primary: #022039;
-    --color-primary-50: #f2f7fb;
-    --color-primary-100: #e1eff6;
-    --color-primary-200: #c5e0ef;
-    --color-primary-300: #9bc6e4;
-    --color-primary-400: #6ba5d5;
-    --color-primary-500: #4686c2;
-    --color-primary-600: #336ba6;
-    --color-primary-700: #2a5688;
-    --color-primary-800: #26486f;
-    --color-primary-900: #022039;
-    --color-primary-950: #16283f;
+    --color-primary: #1a365d;
+    --color-primary-50: #f0f4f8;
+    --color-primary-100: #d9e4ef;
+    --color-primary-200: #b3c7de;
+    --color-primary-300: #82a4c7;
+    --color-primary-400: #5a82ad;
+    --color-primary-500: #406893;
+    --color-primary-600: #33527a;
+    --color-primary-700: #2b4263;
+    --color-primary-800: #23364f;
+    --color-primary-900: #1a365d;
+    --color-primary-950: #0e1e35;
 
-    --color-accent: #DDA01E;
-    --color-accent-50: #fdf9ef;
-    --color-accent-100: #faefd6;
-    --color-accent-200: #f4dcab;
-    --color-accent-300: #ecc376;
-    --color-accent-400: #e2a644;
-    --color-accent-500: #dda01e;
-    --color-accent-600: #bf7f16;
-    --color-accent-700: #965d13;
-    --color-accent-800: #7b4a16;
-    --color-accent-900: #663d16;
-    --color-accent-950: #3a200a;
+    --color-accent: #b8922e;
+    --color-accent-50: #faf7ee;
+    --color-accent-100: #f2e9d1;
+    --color-accent-200: #e5d1a0;
+    --color-accent-300: #d5b46a;
+    --color-accent-400: #c99d44;
+    --color-accent-500: #b8922e;
+    --color-accent-600: #9b7726;
+    --color-accent-700: #7c5c21;
+    --color-accent-800: #664b22;
+    --color-accent-900: #553e20;
+    --color-accent-950: #2f210f;
 
     --color-page: #ffffff;
-    --color-surface: #f9fafb;
-    --color-midnight: #364C68;
+    --color-surface: #f7f9fb;
+    --color-midnight: #2c4a6b;
 }

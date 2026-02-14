@@ -3,35 +3,56 @@ import Layout from "../layouts/home.astro";
 import { Image } from "astro:assets";
 ---
 
-<Layout title="About Us - LawFirm">
+<Layout title="Chi Siamo - Studio Legale Carpentieri">
     <div class="bg-white">
-        <div class="relative max-w-7xl mx-auto py-16 px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-                <div>
-                    <h1
-                        class="text-4xl font-extrabold tracking-tight text-primary-900 sm:text-5xl lg:text-6xl"
-                    >
-                        Su di me!
-                    </h1>
-                    <p class="mt-6 text-xl text-primary-500">
+        <!-- Hero Banner -->
+        <div
+            class="relative bg-primary-900 py-10 px-4 sm:px-6 lg:px-8 overflow-hidden"
+        >
+            <div class="absolute inset-0 bg-primary-950"></div>
+            <div class="absolute -top-32 -left-32 w-[600px] h-[600px] rounded-full bg-primary-700/50 blur-[120px]"></div>
+            <div class="absolute -bottom-40 -right-20 w-[500px] h-[500px] rounded-full bg-primary-600/30 blur-[100px]"></div>
+            <div class="absolute top-1/3 right-1/4 w-[400px] h-[400px] rounded-full bg-accent-800/20 blur-[100px]"></div>
+            <div class="relative max-w-7xl mx-auto text-start z-10">
+                <h1
+                    class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl"
+                >
+                    Chi Siamo
+                </h1>
+                <p class="mt-4 text-lg text-primary-200 max-w-2xl">
+                    Rigore tecnico, ascolto attivo e un approccio orientato alla soluzione.
+                </p>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="relative max-w-7xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+                <div class="space-y-6">
+                    <p class="text-lg text-primary-600 leading-relaxed">
                         Lo Studio Legale Carpentieri nasce con l'obiettivo di
                         offrire assistenza giuridica qualificata, personalizzata
                         e orientata alla risoluzione efficace delle controversie
-                        sia giudiziali, sia stragiudiziali. <br /> Fondato e diretto
-                        dall'Avv. Luciana Carpentieri, mediatore professionista civile
-                        e commerciale nonché gestore della crisi da sovraindebitamento,
-                        lo studio si distingue per un approccio multidisciplinare
-                        e umano, capace di coniugare rigore tecnico e ascolto attivo.
-                        <br />
+                        sia giudiziali, sia stragiudiziali.
+                    </p>
+                    <p class="text-lg text-primary-600 leading-relaxed">
+                        Fondato e diretto dall'Avv. Luciana Carpentieri, mediatore
+                        professionista civile e commerciale nonch&eacute; gestore della
+                        crisi da sovraindebitamento, lo studio si distingue per un
+                        approccio multidisciplinare e umano, capace di coniugare
+                        rigore tecnico e ascolto attivo.
+                    </p>
+                    <p class="text-lg text-primary-600 leading-relaxed">
                         Grazie alla competenza nella gestione delle situazioni di
-                        difficoltà economica, lo studio rappresenta un punto di riferimento
-                        per privati, imprese e professionisti che cercano soluzioni
-                        concrete, sostenibili e tempestive. Lo Studio Legale Carpentieri
-                        affianca i clienti con discrezione e determinazione, promuovendo
-                        percorsi di mediazione e ristrutturazione del debito che
-                        tutelano i diritti e favoriscono la ripartenza.
-                        <br />
-                        🎨 Il nostro logo è stato disegnato da Nano Banana!
+                        difficolt&agrave; economica, lo studio rappresenta un punto di
+                        riferimento per privati, imprese e professionisti che cercano
+                        soluzioni concrete, sostenibili e tempestive.
+                    </p>
+                    <p class="text-lg text-primary-600 leading-relaxed">
+                        Lo Studio Legale Carpentieri affianca i clienti con discrezione
+                        e determinazione, promuovendo percorsi di mediazione e
+                        ristrutturazione del debito che tutelano i diritti e favoriscono
+                        la ripartenza.
                     </p>
                 </div>
                 <div class="relative">
@@ -40,7 +61,7 @@ import { Image } from "astro:assets";
                         width={600}
                         height={400}
                         loading="eager"
-                        alt="Avvocato"
+                        alt="Avv. Luciana Carpentieri"
                         class="w-full h-auto object-cover rounded-2xl shadow-xl"
                     />
                 </div>

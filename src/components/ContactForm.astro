@@ -9,12 +9,14 @@ interface Props {
 }
 
 const {
-    title = "Send us a message",
+    title = "Inviaci un messaggio",
     action = `mailto:${SITE_CONFIG.email}`,
     method = "POST",
     class: className,
 } = Astro.props;
 ---
+    
+<!-- TODO: add options: Diritto di famiglia, sovraindebitamento, recupero crediti, locazioni, condominio, altro: sprecificare -->
 
 <div class:list={["p-10 bg-primary-50", className]}>
     <h3 class="text-2xl font-extrabold text-primary-900 mb-6">
@@ -26,7 +28,7 @@ const {
                 for="full-name"
                 class="block text-sm font-medium text-primary-700"
             >
-                Full name
+                Nome e cognome
             </label>
             <div class="mt-1">
                 <input
@@ -61,7 +63,7 @@ const {
         <!-- New Client Checkbox -->
         <div>
             <span class="block text-sm font-medium text-primary-700 mb-2">
-                New Client?
+                Nuovo cliente?
             </span>
             <div class="flex items-center space-x-4">
                 <div class="flex items-center">
@@ -77,7 +79,7 @@ const {
                         for="new-client-yes"
                         class="ml-2 block text-sm text-primary-700"
                     >
-                        Yes
+                        S&igrave;
                     </label>
                 </div>
                 <div class="flex items-center">
@@ -105,7 +107,7 @@ const {
                 id="phone-label"
                 class="block text-sm font-medium text-primary-700"
             >
-                Phone
+                Telefono
             </label>
             <div class="mt-1">
                 <input
@@ -122,7 +124,7 @@ const {
                 for="message"
                 class="block text-sm font-medium text-primary-700"
             >
-                Message
+                Messaggio
             </label>
             <div class="mt-1">
                 <textarea
@@ -139,7 +141,7 @@ const {
                 type="submit"
                 class="w-full inline-flex justify-center py-3 px-6 border border-transparent shadow-sm text-base font-medium rounded-md text-white bg-accent-600 hover:bg-accent-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent-500"
             >
-                Send Message
+                Invia messaggio
             </button>
         </div>
     </form>
@@ -167,10 +169,10 @@ const {
 
             if (isNewClient) {
                 phoneInput.required = true;
-                if (phoneLabel) phoneLabel.textContent = "Phone *";
+                if (phoneLabel) phoneLabel.textContent = "Telefono *";
             } else {
                 phoneInput.required = false;
-                if (phoneLabel) phoneLabel.textContent = "Phone (optional)";
+                if (phoneLabel) phoneLabel.textContent = "Telefono (facoltativo)";
             }
         }
 
@@ -183,7 +185,7 @@ const {
 
             // Disable button and show loading state
             submitButton.disabled = true;
-            submitButton.textContent = "Sending...";
+            submitButton.textContent = "Invio in corso...";
             statusMessage.classList.add("hidden");
             statusMessage.className =
                 "mt-4 text-center text-sm font-medium hidden";
@@ -217,17 +219,17 @@ const {
                     updatePhoneRequirement(); // Reset phone requirement logic
                 } else {
                     statusMessage.textContent =
-                        result.message || "Something went wrong.";
+                        result.message || "Si \u00e8 verificato un errore.";
                     statusMessage.classList.add("text-red-600");
                 }
             } catch (error) {
                 statusMessage.classList.remove("hidden");
                 statusMessage.textContent =
-                    "Network error. Please try again later.";
+                    "Errore di connessione. Riprova pi\u00f9 tardi.";
                 statusMessage.classList.add("text-red-600");
             } finally {
                 submitButton.disabled = false;
-                submitButton.textContent = "Send Message";
+                submitButton.textContent = "Invia messaggio";
             }
         });
 

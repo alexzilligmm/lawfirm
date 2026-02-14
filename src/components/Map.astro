@@ -1,6 +1,5 @@
 ---
 import { SITE_CONFIG } from "../config";
-import LazyIframe from "./ui/LazyIframe.astro";
 
 interface Props {
     class?: string;
@@ -9,9 +8,9 @@ interface Props {
 const { class: className } = Astro.props;
 ---
 
-<section class:list={["py-16", className || "bg-primary-50"]}>
+<section class:list={["py-10", className || "bg-primary-50"]}>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-12">
+        <div class="text-center mb-6">
             <h2 class="text-3xl font-extrabold text-primary-900 sm:text-4xl">
                 Dove Siamo
             </h2>
@@ -19,12 +18,15 @@ const { class: className } = Astro.props;
                 {SITE_CONFIG.address}
             </p>
         </div>
-        <div class="bg-primary-200 rounded-lg overflow-hidden h-96 shadow-lg">
-            <LazyIframe
-                src="https://www.google.com/maps/embed/v1/place?key=***REMOVED***&q=Via%20Gino%20Nais%2C%20Rome%2C%20Metropolitan%20City%20of%20Rome%20Capital%2C%20Italy&maptype=roadmap"
-                title="Mappa"
-                class="w-full h-full"
-            />
+        <div class="relative bg-primary-200 rounded-lg overflow-hidden shadow-lg" style="padding-bottom: 50%; height: 0;">
+            <iframe
+                src="https://maps.google.com/maps?width=600&height=400&hl=it&q=Via%20Pietro%20de%20cristofaro%2040&t=&z=15&ie=UTF8&iwloc=B&output=embed"
+                title="Mappa - Studio Legale Carpentieri"
+                class="absolute inset-0 w-full h-full border-0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+            ></iframe>
         </div>
     </div>
 </section>
