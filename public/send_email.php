@@ -31,7 +31,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // Email configuration
     $to = "studiolegalecarpentieriroma@gmail.com";
-    $subject = "New Contact Request from LawFirm Website";
+    $subject = "Nuovo cliente tramite sito web: $name";
 
     $email_content = "Name: $name\n";
     $email_content .= "Email: $email\n";
